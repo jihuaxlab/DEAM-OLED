@@ -17,14 +17,14 @@ the CONFIGURATION block at the top of the script. Edit that block and run:
 
 ## 1. Requirements
 
-Python 3.8+ with the following packages:
+Python 3.6.8 with the following packages:
 
-    numpy
-    pandas
-    matplotlib
-    scikit-learn
-    xgboost
-    shap
+    numpy==1.18.5
+    pandas==1.1.5
+    matplotlib==3.3.2
+    scikit-learn==0.23.2
+    xgboost==1.5.2
+    shap==0.41.0
 
 Install with pip:
 
