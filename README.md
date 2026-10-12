@@ -1,9 +1,6 @@
 # DEAM-OLED
 Refined Energy-Structure-Aware Modeling Drives Efficient and Interpretable Device Optimization Workflow for TADF OLEDs
 
-================================================================================
- TADF Device Performance Prediction with XGBoost
-================================================================================
 
 Predicts efficiency-related targets (EQE, EQE_1000, CE, PE) for TADF OLED
 devices from ECFP molecular fingerprints plus extra device-layer descriptors.
@@ -18,9 +15,7 @@ the CONFIGURATION block at the top of the script. Edit that block and run:
     python train.py
 
 
-================================================================================
- 1. Requirements
-================================================================================
+## 1. Requirements
 
 Python 3.8+ with the following packages:
 
@@ -40,9 +35,7 @@ the script already falls back to the "Agg" backend automatically and saves
 figures as PNG files instead of opening windows.
 
 
-================================================================================
- 2. Input data format
-================================================================================
+## 2. Input data format
 
 2.1 Main dataset (MAIN_CSV_LIST)
 --------------------------------
@@ -84,9 +77,8 @@ separate set of devices. Not used for training unless
 AUGMENT_REAL_INDICES is non-empty.
 
 
-================================================================================
- 3. Configuration
-================================================================================
+
+## 3. Configuration
 
 All settings live in the CONFIGURATION block near the top of the script.
 Edit them directly.
@@ -222,9 +214,8 @@ Each entry maps a device ID (as it appears in the real dataset's
 devices are drawn as "Undefined" in dark red.
 
 
-================================================================================
- 4. Outputs
-================================================================================
+
+## 4. Outputs
 
 All figures are written to OUTPUT_DIR (default "outputs").
 
@@ -277,9 +268,8 @@ For both the test set and the real set, the script prints:
     R^2   -- coefficient of determination
 
 
-================================================================================
- 5. Running the script
-================================================================================
+
+## 5. Running the script
 
 1. Edit the CONFIGURATION block: set MAIN_CSV_LIST, EXTRA_FEATURE_CSV_LIST,
    REAL_CSV_LIST, REAL_FEATURE_CSV_LIST, TARGET_COLUMN, N_FEATURE, and any
@@ -295,9 +285,9 @@ For both the test set and the real set, the script prints:
 To switch to interactive plots (windows that pop up), set SHOW_PLOTS = True.
 
 
-================================================================================
- 6. Troubleshooting
-================================================================================
+
+## 6. Troubleshooting
+
 
 6.1 IndexError: list index out of range
 ---------------------------------------
@@ -346,9 +336,7 @@ tens of thousands of samples, consider passing a subsample of X_test to
 shap_values by editing run_shap_analysis.
 
 
-================================================================================
- 7. Customising the pipeline
-================================================================================
+## 7. Customising the pipeline
 
 - To predict a raw efficiency metric instead of roll-off, set
   TARGET_COLUMN to "EQE", "CE", or "PE".
@@ -371,8 +359,6 @@ shap_values by editing run_shap_analysis.
 - To relabel devices on the real-data parity plot, edit DEVICE_NAME.
 
 
-================================================================================
- 8. License
-================================================================================
+## 8. License
 
 MIT
