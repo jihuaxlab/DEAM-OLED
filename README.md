@@ -336,6 +336,53 @@ SHAP uses TreeExplainer, which is fast for XGBoost models. If you have
 tens of thousands of samples, consider passing a subsample of X_test to
 shap_values by editing run_shap_analysis.
 
+6.6 How ECFP bits are laid out in the model input
+-------------------------------------------------
+
+The model input column j corresponds to an ECFP bit of the same index,
+because the feature matrix is built as:
+
+    [ ECFP block (2 * N_FEATURE) ][ extra layer features ][ dopant_mass? ]
+
+and the ECFP block starts at column 0. So if SHAP reports that column 4160
+is important, that is ECFP bit 4160.
+
+If you use the default 2048-bit-per-half layout, bits 0..2047 are the host
+fingerprint and bits 2048..4095 are the dopant fingerprint. The script
+handles this automatically:
+
+    if target_bit >= n_bit:
+        target_bit = target_bit - n_bit
+
+so you can pass the raw ECFP bit index (e.g. 4160) directly.
+
+6.7 Script overview
+-------------------
+run python visualize_mol_substructures.py
+
+    visualize_ecfp_bit(smiles, bit_id, fp_size=n_bit, radius=2, save_path=...)
+
+Arguments:
+
+    smiles     -- SMILES string of the molecule (host or dopant)
+    bit_id     -- the ECFP bit index to inspect (0-based)
+    fp_size    -- ECFP length per half; should match N_FEATURE in the
+                  training script (default 3072)
+    radius     -- Morgan / ECFP radius; should match ECFP_RADIUS in the
+                  training script (default 2)
+    save_path  -- where to write the PNG; if omitted, nothing is saved
+
+The function:
+
+    1. Parses the SMILES with RDKit.
+    2. Computes the Morgan fingerprint (equivalent to ECFP) with the given
+       radius and bit length, and captures the bitInfoMap.
+    3. Checks whether the requested bit is present in this molecule. If not,
+       a warning is printed, since that substructure does not occur.
+    4. Collects all atom environments (central atom + radius-N bonds) that
+       map to this bit and highlights them in red.
+    5. Renders the molecule to a 400 x 300 PNG.
+
 
 ## 7. Customising the pipeline
 
