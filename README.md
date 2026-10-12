@@ -12,7 +12,7 @@ publication-ready parity plots and SHAP analysis figures.
 No command-line arguments are needed. All paths and parameters are defined in
 the CONFIGURATION block at the top of the script. Edit that block and run:
 
-    python train.py
+    python device_screening.py
 
 
 ## 1. Requirements
