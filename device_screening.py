@@ -40,26 +40,22 @@ N_FEATURE = 3072            # ECFP length per half; total ECFP = 2 * N_FEATURE
 # ---- Input files ---------------------------------------------------------
 # Main training dataset(s): ECFP + thickness + dopant_mass + targets.
 MAIN_CSV_LIST = [
-    rf"D:\TADF_project\pdf_decode_chem_project\data\device"
-    rf"\ml_dataset_checked_ecfp_r2_{N_FEATURE}.csv",
+    rf".\data\ml_dataset_checked_ecfp_r2_{N_FEATURE}.csv",
 ]
 
 # Extra layer-feature dataset(s). Merged on ('paper', 'device name').
 EXTRA_FEATURE_CSV_LIST = [
-    r"D:\TADF_project\pdf_decode_chem_project\data\device"
-    r"\extracted_layers_processed_checked.csv",
+    r".\data\extracted_layers_processed_checked.csv",
 ]
 
 # Real / hold-out dataset(s).
 REAL_CSV_LIST = [
-    rf"D:\TADF_project\pdf_decode_chem_project\data\device"
-    rf"\real_dataset_raw_2_ecfp_r2_{N_FEATURE}.csv",
+    rf".\data\real_dataset_raw_2_ecfp_r2_{N_FEATURE}.csv",
 ]
 
 # Extra layer-feature dataset(s) for the real data.
 REAL_FEATURE_CSV_LIST = [
-    r"D:\TADF_project\pdf_decode_chem_project\data\device"
-    r"\real_layers_processed_v2.csv",
+    r".\data\real_layers_processed_v2.csv",
 ]
 
 # ---- Target --------------------------------------------------------------
