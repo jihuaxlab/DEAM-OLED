@@ -2,7 +2,7 @@
 Refined Energy-Structure-Aware Modeling Drives Efficient and Interpretable Device Optimization Workflow for TADF OLEDs
 
 
-Predicts efficiency-related targets (EQE, EQE_1000, CE, PE) for TADF OLED
+Predicts efficiency-related targets (EQE, rolloff of EQE@1000, CE, PE) for TADF OLED
 devices from ECFP molecular fingerprints plus extra device-layer descriptors.
 
 The script trains an XGBoost regressor on a labeled dataset, evaluates it on a
@@ -106,7 +106,7 @@ Use raw strings (r"...") on Windows to avoid backslash escape issues.
 3.2 Target column
 -----------------
 
-    TARGET_COLUMN = "EQE_1000"
+    TARGET_COLUMN = "EQE_1000" 
 
 Allowed values:
 
