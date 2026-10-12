@@ -122,7 +122,8 @@ before the underscore (e.g. "EQE_1000" -> base column "EQE").
 3.3 ECFP length
 ---------------
 
-    N_FEATURE = 3072
+    N_FEATURE = 3072 
+    N_FEATURE = 2048
 
 Total ECFP columns = 2 * N_FEATURE. The chosen value must match the number
 of feature_* columns in your CSV files.
@@ -188,7 +189,7 @@ TEST_SIZE is the fraction of the main dataset kept as the test set.
     AUGMENT_REAL_INDICES = [0, 3, 4]
 
 Indices into the real dataframe whose samples are appended to the training
-set before fitting. Set to [] to disable augmentation.
+ [0, 3, 4] indicate device A1-A3 in the paper.
 
 3.8 Output directory and plot behaviour
 ---------------------------------------
