@@ -94,11 +94,11 @@ Edit them directly.
 Example:
 
     MAIN_CSV_LIST = [
-        r"D:\project\data\ml_dataset_checked_ecfp_r2_3072.csv",
+        r".\data\ml_dataset_checked_ecfp_r2_3072.csv",
     ]
 
     EXTRA_FEATURE_CSV_LIST = [
-        r"D:\project\data\extracted_layers_processed_checked.csv",
+        r".\data\extracted_layers_processed_checked.csv",
     ]
 
 Use raw strings (r"...") on Windows to avoid backslash escape issues.
